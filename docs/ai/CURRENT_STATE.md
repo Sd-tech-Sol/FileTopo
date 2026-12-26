@@ -1,8 +1,9 @@
 # CURRENT_STATE.md — État courant
 
-**Dernière mise à jour :** 2026-12-25 — `TASK-0011` livrée en
-`IMPLEMENTED` : en-tête de README, site et vidéos de présentation sur la branche
-`presentation/site-videos-readme` (PR #5 en brouillon) et la branche `gh-pages`.
+**Dernière mise à jour :** 2026-12-26. `TASK-0011` est fusionnée dans `main`
+(PR #5) et le site GitHub Pages est en ligne. `TASK-0012` (icône de
+l'application) est livrée en `IMPLEMENTED` sur `task/0012-app-icon`. La PR #1
+est fermée sans merge, car `main` la couvrait déjà.
 
 ## Résumé
 
@@ -135,8 +136,8 @@ La phase 7 reste optionnelle et `DEFERRED` jusqu'à un besoin concret.
 
 ## Prochaine action
 
-`ACTION-0017` : revue humaine de la PR #5 et du site sur `gh-pages`, puis GO du
-propriétaire pour le merge et pour l'activation de GitHub Pages par son script.
+`ACTION-0018` : vérification indépendante de `TASK-0011` (site, vidéos) et de
+`TASK-0012` (icône).
 
 ## Preuves vérifiées de `TASK-0009`
 

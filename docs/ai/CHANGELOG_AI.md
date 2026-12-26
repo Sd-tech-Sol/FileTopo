@@ -1044,3 +1044,32 @@ projets); merge et activation de GitHub Pages réservés à son GO
 
 `ACTION-0017` : revue humaine de la PR #5 et du site, puis GO pour le merge et
 l'activation de GitHub Pages.
+
+## 2026-12-26 — Suites de TASK-0011, PR #1, TASK-0012 (icône)
+
+**Agent :** Anthropic Claude, exécuteur
+**Cadre :** GO du propriétaire du 2026-12-26 : nouvelle icône (ce GO lève pour
+cette tâche l'interdiction d'un nouveau logo), et publication (« go, fais tout »)
+**Résultat :** `TASK-0012` `IMPLEMENTED`, non `VERIFIED`
+
+- Constat : la PR #5 a été fusionnée dans `main` (`9714091`) par le script du
+  propriétaire. GitHub Pages est actif et le lien du site est dans « About ».
+- PR #1 fermée sans merge, avec un commentaire : tout ce qu'elle changeait est
+  déjà dans `main`, et elle était en conflit. La branche est gardée. Les seules
+  mentions restantes de l'ancien compte sont dans `graph/history.jsonl`,
+  journal historique qu'on ne réécrit pas.
+- `TASK-0012` : nouvelle icône, faite de courbes de niveau d'une colline vue de
+  haut, dans l'esprit de la marque de l'en-tête. Fichiers :
+  - `src-tauri/icons/` : les 16 fichiers existants regénérés par
+    `tauri icon`, plus `icon-source.svg`;
+  - `public/favicon.svg`, branché dans `index.html` à la place du favicon de
+    Vite;
+  - `docs/images/app-icon.svg`, en tête des deux README.
+- Preuves : `pnpm check` réussi, `pnpm test` 36/36, icône regardée de 512 à
+  16 px sur fond sombre et clair.
+- Non testé localement : compilation Tauri et tests Rust. La CI Windows de la
+  PR les fait.
+
+### Suite
+
+`ACTION-0018` : vérification indépendante de `TASK-0011` et de `TASK-0012`.

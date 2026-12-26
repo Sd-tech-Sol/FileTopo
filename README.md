@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/brand-mark.svg" alt="FileTopo mark" width="88">
+<img src="docs/images/app-icon.svg" alt="FileTopo icon" width="88">
 
 # FileTopo
 
