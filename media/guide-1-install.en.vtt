@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.785
+Guide one. Run FileTopo from its source code, on Windows.
+
+00:00:05.685 --> 00:00:12.624
+You need Node 24, p n p m 10, and Rust with the Visual Studio build tools. Clone the repository.
+
+00:00:13.718 --> 00:00:17.153
+Install the exact dependency versions from the lock file.
+
+00:00:19.685 --> 00:00:23.153
+Run the tests. All thirty six should pass.
+
+00:00:24.785 --> 00:00:27.291
+Then start the app in development mode.
+
+00:00:29.085 --> 00:00:35.014
+Press Demo to explore synthetic data first. Your own folders come next, and they are only ever read.
+

@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.961
+FileTopo turns a folder tree into a topographic map, entirely offline.
+
+00:00:05.861 --> 00:00:13.044
+Start the demo, or add a folder of your own. It reads only names, sizes and dates, never the contents of your documents.
+
+00:00:13.994 --> 00:00:20.480
+Folders are landmarks, and every file becomes a point on the terrain. Click a landmark to see what it holds.
+
+00:00:23.994 --> 00:00:29.900
+The accessible index shows the same map as a list. Search, filter, and select a landmark.
+
+00:00:33.994 --> 00:00:37.104
+The whole interface works in English and French.
+
+00:00:39.994 --> 00:00:44.915
+Read only: it never opens, moves or changes your files, and nothing leaves your computer.
+
+00:00:45.815 --> 00:00:49.737
+FileTopo is free and open source, an early alpha for Windows.
+

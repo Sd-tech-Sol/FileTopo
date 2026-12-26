@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Reprise fidèle de la marque dessinée en CSS dans l'en-tête de l'appli (.brand-mark : trois courbes de niveau inclinées) -->
+  <rect width="256" height="256" rx="56" fill="#0c1715"/>
+  <rect x="1.5" y="1.5" width="253" height="253" rx="54.5" fill="none" stroke="#b8db82" stroke-opacity=".22" stroke-width="3"/>
+  <g fill="none" stroke="#b8db82" stroke-width="11" transform="rotate(-8 128 128)">
+    <ellipse cx="128" cy="86" rx="82" ry="27"/>
+    <ellipse cx="133" cy="128" rx="73" ry="27"/>
+    <ellipse cx="137" cy="170" rx="62" ry="27"/>
+  </g>
+</svg>

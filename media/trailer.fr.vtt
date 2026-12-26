@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.961
+FileTopo transforme une arborescence de dossiers en carte topographique, entièrement hors ligne.
+
+00:00:05.861 --> 00:00:13.044
+Lance la démo, ou ajoute un de tes dossiers. Il ne lit que les noms, les tailles et les dates, jamais le contenu de tes documents.
+
+00:00:13.994 --> 00:00:20.480
+Les dossiers sont des repères, et chaque fichier devient un point du relief. Clique un repère pour voir ce qu'il contient.
+
+00:00:23.994 --> 00:00:29.900
+L'index accessible montre la même carte sous forme de liste. Cherche, filtre et choisis un repère.
+
+00:00:33.994 --> 00:00:37.104
+Toute l'interface fonctionne en anglais et en français.
+
+00:00:39.994 --> 00:00:44.915
+Lecture seule : il n'ouvre, ne déplace et ne modifie jamais tes fichiers, et rien ne quitte ton ordi.
+
+00:00:45.815 --> 00:00:49.737
+FileTopo est libre et gratuit, en alpha pour Windows.
+

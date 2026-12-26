@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileTopo — your file tree becomes a territory</title>
+<meta name="description" content="Open-source Windows app that turns a folder tree into a local topographic map. Metadata only, read-only, offline. Tauri, Rust, React.">
+<meta property="og:title" content="FileTopo — your file tree becomes a territory">
+<meta property="og:description" content="Open-source Windows app that turns a folder tree into a local topographic map. Metadata only, read-only, offline. Tauri, Rust, React.">
+<meta property="og:image" content="https://sd-tech-sol.github.io/FileTopo/media/social_preview.png">
+<meta property="og:url" content="https://sd-tech-sol.github.io/FileTopo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>:root { --a: #b8db82; --a2: #78c9ac; }</style>
+<script>(() => { let l = new URLSearchParams(location.search).get('lang');
+  try { l = l || localStorage.getItem('sdts-langue'); } catch (e) {}
+  l = l || ((navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+  document.documentElement.lang = l === 'fr' ? 'fr' : 'en'; })();</script>
+</head>
+<body>
+<a class="evitement" href="#contenu"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+<header class="haut"><div class="cadre">
+  <a class="marque" href="#"><img src="logo.svg" alt="">FileTopo</a>
+  <nav class="menu" aria-label="Sections">
+    <a href="#comment"><span lang="en">How it works</span><span lang="fr">Comment ça marche</span></a>
+    <a href="#fonctions"><span lang="en">Features</span><span lang="fr">Fonctions</span></a>
+    <a href="#videos"><span lang="en">Videos</span><span lang="fr">Vidéos</span></a>
+    <a href="#installer"><span lang="en">Install</span><span lang="fr">Installer</span></a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/Sd-tech-Sol/FileTopo">GitHub</a>
+  </nav>
+  <div class="langue" role="group" aria-label="Language / Langue">
+    <button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
+  </div>
+</div></header>
+<main id="contenu">
+<section class="heros"><div class="cadre">
+  <div>
+    <span class="statut"><span lang="en">Early alpha <b>0.1.0-alpha.1</b> · source only</span><span lang="fr">Alpha précoce <b>0.1.0-alpha.1</b> · source seulement</span></span>
+    <h1><span lang="en">Your file tree becomes a territory.</span><span lang="fr">Ton arborescence devient un territoire.</span></h1>
+    <p class="pitch"><span lang="en">FileTopo maps a folder as a landscape: folders become landmarks, files become points, and an accessible list stays in sync with the map. It reads only names, sizes and dates, and it never changes anything in the folders it maps.</span><span lang="fr">FileTopo dessine un dossier comme un paysage : les dossiers deviennent des repères, les fichiers des points, et une liste accessible reste synchronisée avec la carte. Il ne lit que les noms, les tailles et les dates, et ne change jamais rien dans les dossiers qu'il cartographie.</span></p>
+    <div class="actions">
+      <a class="bouton plein" href="https://github.com/Sd-tech-Sol/FileTopo#install-and-verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg><span lang="en">Run it from source</span><span lang="fr">Lancer depuis la source</span></a>
+      <a class="bouton" href="https://github.com/Sd-tech-Sol/FileTopo"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg><span lang="en">View on GitHub</span><span lang="fr">Voir sur GitHub</span></a>
+    </div>
+    <div class="meta"><span><span lang="en">Free &amp; open source (MIT)</span><span lang="fr">Libre et gratuit (MIT)</span></span><span>Windows 10 · 11</span><span>Tauri 2 · Rust · React</span><span><span lang="en">English &amp; French</span><span lang="fr">Français et anglais</span></span></div>
+  </div>
+  <div class="ecran-video">
+    <video id="heros-video" controls preload="metadata" playsinline poster="media/trailer.jpg">
+      <source src="media/trailer.mp4" type="video/mp4"><track kind="subtitles" srclang="en" label="English" src="media/trailer.en.vtt"><track kind="subtitles" srclang="fr" label="Français" src="media/trailer.fr.vtt">
+    </video>
+  </div>
+</div></section>
+<section class="bloc" id="comment"><div class="cadre">
+  <h2><span lang="en">From a folder to a map, in three steps</span><span lang="fr">D'un dossier à une carte, en trois étapes</span></h2><p class="chapeau"><span lang="en">No account, no network, no AI: everything happens on your computer.</span><span lang="fr">Pas de compte, pas de réseau, pas d'IA : tout se passe sur ton ordi.</span></p>
+  <div class="etapes"><div class="etape"><h3><span lang="en">Add a collection</span><span lang="fr">Ajoute une collection</span></h3><p><span lang="en">Pick a folder in the Windows dialog. It is only registered: nothing is scanned yet.</span><span lang="fr">Choisis un dossier dans la fenêtre de Windows. Il est seulement enregistré : rien n'est encore parcouru.</span></p></div><div class="etape"><h3><span lang="en">Index it, when you decide</span><span lang="fr">Indexe-le, quand tu le décides</span></h3><p><span lang="en">One click starts the scan, with progress and a cancel button. The index is written to the app's own data folder, never into yours.</span><span lang="fr">Un clic lance l'analyse, avec la progression et un bouton pour annuler. L'index est écrit dans le dossier de données de l'appli, jamais dans le tien.</span></p></div><div class="etape"><h3><span lang="en">Explore the territory</span><span lang="fr">Explore le territoire</span></h3><p><span lang="en">Click a landmark, search a name, filter by type, then show the item in File Explorer if you want to.</span><span lang="fr">Clique un repère, cherche un nom, filtre par type, puis montre l'élément dans l'Explorateur de fichiers si tu le veux.</span></p></div></div>
+</div></section>
+<section class="bloc" id="fonctions"><div class="cadre">
+  <h2><span lang="en">What it does well</span><span lang="fr">Ce qu'il fait bien</span></h2><p class="chapeau"><span lang="en">A calm way to see where the weight of a folder really is.</span><span lang="fr">Une façon calme de voir où est vraiment le poids d'un dossier.</span></p>
+  <div class="tuiles"><div class="tuile"><div class="ico" aria-hidden="true">🗺️</div><h3><span lang="en">A map, not a list</span><span lang="fr">Une carte, pas une liste</span></h3><p><span lang="en">A WebGL topographic view (PixiJS) with an SVG relief fallback and an adjustable number of landmarks.</span><span lang="fr">Une vue topographique WebGL (PixiJS), un relief SVG de secours et un nombre de repères réglable.</span></p></div><div class="tuile"><div class="ico" aria-hidden="true">♿</div><h3><span lang="en">An accessible twin</span><span lang="fr">Un double accessible</span></h3><p><span lang="en">Every point is a keyboard button, and a real list stays in sync with the map selection.</span><span lang="fr">Chaque point est un bouton au clavier, et une vraie liste reste synchronisée avec la sélection de la carte.</span></p></div><div class="tuile"><div class="ico" aria-hidden="true">🔒</div><h3><span lang="en">Read-only by design</span><span lang="fr">Lecture seule, par conception</span></h3><p><span lang="en">It never creates, renames, moves or deletes anything in an analysed folder.</span><span lang="fr">Il ne crée, ne renomme, ne déplace et ne supprime jamais rien dans un dossier analysé.</span></p></div><div class="tuile"><div class="ico" aria-hidden="true">🏷️</div><h3><span lang="en">Metadata only</span><span lang="fr">Les métadonnées seulement</span></h3><p><span lang="en">Names, relative paths, sizes, dates and attributes. The contents of your documents are never opened.</span><span lang="fr">Noms, chemins relatifs, tailles, dates et attributs. Le contenu de tes documents n'est jamais ouvert.</span></p></div><div class="tuile"><div class="ico" aria-hidden="true">☁️</div><h3><span lang="en">Cloud-aware</span><span lang="fr">Conscient du nuage</span></h3><p><span lang="en">Online-only files are detected from their attributes and left in the cloud: no download is triggered.</span><span lang="fr">Les fichiers « en ligne seulement » sont détectés par leurs attributs et laissés dans le nuage : aucun téléchargement n'est déclenché.</span></p></div><div class="tuile"><div class="ico" aria-hidden="true">🔎</div><h3><span lang="en">Search and filters</span><span lang="fr">Recherche et filtres</span></h3><p><span lang="en">Text search, folders or files, online-only, not yet seen, with pages of 120 results.</span><span lang="fr">Recherche texte, dossiers ou fichiers, en ligne seulement, pas encore vus, par pages de 120 résultats.</span></p></div></div>
+  
+</div></section>
+<section class="bloc" id="videos"><div class="cadre">
+  <h2><span lang="en">Watch it work</span><span lang="fr">Regarde-le travailler</span></h2>
+  <p class="chapeau"><span lang="en">A short trailer and three guides, filmed on the app's own synthetic demo: no real folder is ever shown. English voice, English and French subtitles.</span><span lang="fr">Une courte bande-annonce et trois guides, filmés sur la démo synthétique de l'appli : aucun vrai dossier n'est montré. Voix anglaise, sous-titres français et anglais.</span></p>
+  <div class="lecteur">
+    <div class="ecran-video"><video id="lecteur" controls preload="none" playsinline poster="media/guide-1-install.jpg"></video></div>
+    <div class="liste-videos"><button type="button" data-i="0" aria-current="true"><img src="media/trailer-mini.jpg" alt="" loading="lazy"><span><b><span lang="en">Trailer</span><span lang="fr">Bande-annonce</span></b><small><span lang="en">51 s · the whole idea</span><span lang="fr">51 s · toute l'idée</span></small></span></button><button type="button" data-i="1" aria-current="false"><img src="media/guide-1-install-mini.jpg" alt="" loading="lazy"><span><b><span lang="en">1. Run from source</span><span lang="fr">1. Lancer depuis la source</span></b><small><span lang="en">37 s · clone, install, test</span><span lang="fr">37 s · cloner, installer, tester</span></small></span></button><button type="button" data-i="2" aria-current="false"><img src="media/guide-2-map-mini.jpg" alt="" loading="lazy"><span><b><span lang="en">2. Read the map</span><span lang="fr">2. Lire la carte</span></b><small><span lang="en">34 s · landmarks and the keyboard</span><span lang="fr">34 s · les repères et le clavier</span></small></span></button><button type="button" data-i="3" aria-current="false"><img src="media/guide-3-index-mini.jpg" alt="" loading="lazy"><span><b><span lang="en">3. Search with the index</span><span lang="fr">3. Chercher avec l'index</span></b><small><span lang="en">33 s · search, filters, FR/EN</span><span lang="fr">33 s · recherche, filtres, FR/EN</span></small></span></button></div>
+  </div>
+</div></section>
+<section class="bloc" id="capot"><div class="cadre">
+  <h2><span lang="en">Under the hood</span><span lang="fr">Sous le capot</span></h2><p class="chapeau"><span lang="en">A small native app: a Rust core for the file system and the index, a React interface for the map.</span><span lang="fr">Une petite appli native : un cœur Rust pour le système de fichiers et l'index, une interface React pour la carte.</span></p>
+  <table class="capot"><tr><th scope="row"><span lang="en">Stack</span><span lang="fr">Technologies</span></th><td>Tauri 2 · Rust · SQLite (rusqlite) · React 19 · TypeScript · PixiJS 8 · Vite</td></tr><tr><th scope="row"><span lang="en">Quality</span><span lang="fr">Qualité</span></th><td><span lang="en">36 interface tests (Vitest) and 13 Rust tests; type check, rustfmt and strict Clippy run in Windows CI on every push.</span><span lang="fr">36 tests d'interface (Vitest) et 13 tests Rust; vérification des types, rustfmt et Clippy strict en intégration continue Windows à chaque envoi.</span></td></tr><tr><th scope="row"><span lang="en">Security</span><span lang="fr">Sécurité</span></th><td><span lang="en">No file system, shell, SQL or network permission exposed to the web layer; strict Content Security Policy; the interface never receives an absolute path. See <a href="https://github.com/Sd-tech-Sol/FileTopo/blob/main/SECURITY.md">SECURITY.md</a>.</span><span lang="fr">Aucune permission fichiers, shell, SQL ou réseau exposée à la couche web; politique de sécurité du contenu stricte; l'interface ne reçoit jamais un chemin absolu. Voir <a href="https://github.com/Sd-tech-Sol/FileTopo/blob/main/SECURITY.md">SECURITY.md</a>.</span></td></tr><tr><th scope="row"><span lang="en">Measured</span><span lang="fr">Mesuré</span></th><td><span lang="en">100 000 synthetic items indexed in 587 ms and a filtered, paged search in 126 ms (debug build, see the <a href="https://github.com/Sd-tech-Sol/FileTopo/blob/main/docs/performance/phase-4-mvp-measurements.md">measurements</a>). One million items is a goal, not a measurement.</span><span lang="fr">100 000 éléments synthétiques indexés en 587 ms et une recherche filtrée et paginée en 126 ms (compilation de test, voir les <a href="https://github.com/Sd-tech-Sol/FileTopo/blob/main/docs/performance/phase-4-mvp-measurements.md">mesures</a>). Un million d'éléments est un objectif, pas une mesure.</span></td></tr><tr><th scope="row"><span lang="en">Status</span><span lang="fr">Statut</span></th><td><span lang="en">Early alpha, Windows only, source only: no binary and no signed installer. Used so far on synthetic data only.</span><span lang="fr">Alpha précoce, Windows seulement, source seulement : aucun binaire ni installateur signé. Utilisé jusqu'ici sur des données synthétiques seulement.</span></td></tr></table>
+</div></section>
+<section class="bloc" id="installer"><div class="cadre">
+  <h2><span lang="en">Install</span><span lang="fr">Installer</span></h2><p class="chapeau"><span lang="en">From source, on Windows 10 or 11.</span><span lang="fr">Depuis la source, sous Windows 10 ou 11.</span></p>
+  <div class="deux"><div><h3 style="margin:0 0 10px"><span lang="en">Run it</span><span lang="fr">Le lancer</span></h3>
+<pre>git clone https://github.com/Sd-tech-Sol/FileTopo.git
+cd FileTopo
+pnpm install --frozen-lockfile
+pnpm test
+pnpm tauri dev</pre>
+<p class="legende"><span lang="en">Then press <b>Demo</b> to explore synthetic data before adding a folder of your own.</span><span lang="fr">Appuie ensuite sur <b>Démonstration</b> pour explorer des données synthétiques avant d'ajouter un de tes dossiers.</span></p></div>
+<div><h3 style="margin:0 0 10px"><span lang="en">You need</span><span lang="fr">Il te faut</span></h3>
+<pre>Windows 10 or 11 with WebView2
+Node.js 24 and pnpm 10
+Rust stable (MSVC target)
+Visual Studio Build Tools 2022</pre>
+<p class="legende"><span lang="en">Full steps, Rust checks and the clean release build are in the <a href="https://github.com/Sd-tech-Sol/FileTopo#development-prerequisites">README</a>.</span><span lang="fr">Les étapes complètes, les vérifications Rust et la compilation propre sont dans le <a href="https://github.com/Sd-tech-Sol/FileTopo/blob/main/README.fr.md">LISEZ-MOI</a>.</span></p></div></div>
+</div></section>
+<section class="bloc" id="faq"><div class="cadre">
+  <h2>FAQ</h2><details><summary><span lang="en">Does it read or upload my documents?</span><span lang="fr">Est-ce qu'il lit ou envoie mes documents ?</span></summary><p><span lang="en">No. It reads only metadata (names, sizes, dates, attributes) and has no network access at all.</span><span lang="fr">Non. Il ne lit que les métadonnées (noms, tailles, dates, attributs) et n'a aucun accès au réseau.</span></p></details><details><summary><span lang="en">Can it change or delete my files?</span><span lang="fr">Peut-il changer ou supprimer mes fichiers ?</span></summary><p><span lang="en">No. Nothing is ever written into an analysed folder. Its only action outside the app is <b>Show in File Explorer</b>, on an explicit click.</span><span lang="fr">Non. Rien n'est jamais écrit dans un dossier analysé. Sa seule action hors de l'appli est <b>Afficher dans l'Explorateur</b>, sur un clic explicite.</span></p></details><details><summary><span lang="en">Where is the index stored?</span><span lang="fr">Où est stocké l'index ?</span></summary><p><span lang="en">In a SQLite file in the app's local data folder, outside your folders. It can be rebuilt at any time.</span><span lang="fr">Dans un fichier SQLite du dossier de données local de l'appli, hors de tes dossiers. On peut le reconstruire n'importe quand.</span></p></details><details><summary><span lang="en">Is there an installer?</span><span lang="fr">Y a-t-il un installateur ?</span></summary><p><span lang="en">Not yet. Version 0.1.0-alpha.1 is published as source code only; you build it yourself.</span><span lang="fr">Pas encore. La version 0.1.0-alpha.1 est publiée en code source seulement; tu la compiles toi-même.</span></p></details><details><summary><span lang="en">macOS or Linux?</span><span lang="fr">macOS ou Linux ?</span></summary><p><span lang="en">Not today. FileTopo is built and tested on Windows 10 and 11 only.</span><span lang="fr">Pas aujourd'hui. FileTopo est compilé et testé sous Windows 10 et 11 seulement.</span></p></details>
+</div></section>
+</main>
+<footer class="bas"><div class="cadre">
+  <div><span lang="en">More projects by</span><span lang="fr">Autres projets de</span> <a href="https://github.com/Sd-tech-Sol">Sébastien Dubé (@Sd-tech-Sol)</a></div>
+  <div class="famille"><a href="https://sd-tech-sol.github.io/reelcortex/"><i style="background:#9b7bff"></i>ReelCortex</a><a href="https://sd-tech-sol.github.io/BrainForgeMD/"><i style="background:#f5a524"></i>BrainForgeMD</a><a href="https://github.com/Sd-tech-Sol/FileTopo" aria-current="page"><i style="background:#b8db82"></i>FileTopo</a><a href="https://github.com/Sd-tech-Sol/PokeMind"><i style="background:#3b82f6"></i>PokeMind</a><a href="https://github.com/Sd-tech-Sol/ClipPull"><i style="background:#fb7185"></i>ClipPull</a><a href="https://github.com/Sd-tech-Sol/camera-surveillance-app"><i style="background:#ef4444"></i>Camera Surveillance</a></div>
+  <div><span lang="en">FileTopo is MIT-licensed. © 2026 Sébastien Dubé. The folders shown in the videos are synthetic.</span><span lang="fr">FileTopo est sous licence MIT. © 2026 Sébastien Dubé. Les dossiers montrés dans les vidéos sont synthétiques.</span></div>
+</div></footer>
+<script>
+const VIDEOS = [{"src": "media/trailer.mp4", "affiche": "media/trailer.jpg", "vtt_en": "media/trailer.en.vtt", "vtt_fr": "media/trailer.fr.vtt"}, {"src": "media/guide-1-install.mp4", "affiche": "media/guide-1-install.jpg", "vtt_en": "media/guide-1-install.en.vtt", "vtt_fr": "media/guide-1-install.fr.vtt"}, {"src": "media/guide-2-map.mp4", "affiche": "media/guide-2-map.jpg", "vtt_en": "media/guide-2-map.en.vtt", "vtt_fr": "media/guide-2-map.fr.vtt"}, {"src": "media/guide-3-index.mp4", "affiche": "media/guide-3-index.jpg", "vtt_en": "media/guide-3-index.en.vtt", "vtt_fr": "media/guide-3-index.fr.vtt"}];
+const langue = (l) => { document.documentElement.lang = l; try { localStorage.setItem('sdts-langue', l); } catch (e) {}
+  document.querySelectorAll('.langue button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  document.querySelectorAll('video').forEach((v) => [...v.textTracks].forEach((t) => { t.mode = t.language === l && l === 'fr' ? 'showing' : 'disabled'; })); };
+document.querySelectorAll('.langue button').forEach((b) => b.addEventListener('click', () => langue(b.dataset.l)));
+const lecteur = document.getElementById('lecteur');
+const charger = (i, jouer) => { const v = VIDEOS[i]; lecteur.innerHTML = `<source src="${v.src}" type="video/mp4"><track kind="subtitles" srclang="en" label="English" src="${v.vtt_en}"><track kind="subtitles" srclang="fr" label="Français" src="${v.vtt_fr}">`;
+  lecteur.poster = v.affiche; lecteur.load(); langue(document.documentElement.lang); if (jouer) lecteur.play().catch(() => {});
+  document.querySelectorAll('.liste-videos button').forEach((b) => b.setAttribute('aria-current', String(+b.dataset.i === i))); };
+document.querySelectorAll('.liste-videos button').forEach((b) => b.addEventListener('click', () => charger(+b.dataset.i, true)));
+lecteur.addEventListener('ended', () => { const i = [...document.querySelectorAll('.liste-videos button')].findIndex((b) => b.getAttribute('aria-current') === 'true'); if (i + 1 < VIDEOS.length) charger(i + 1, true); });
+if (VIDEOS.length) charger(VIDEOS.length > 1 ? 1 : 0, false);
+langue(document.documentElement.lang);
+</script>
+</body></html>

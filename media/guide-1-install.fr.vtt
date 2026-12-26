@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.785
+Guide 1. Lancer FileTopo depuis son code source, sous Windows.
+
+00:00:05.685 --> 00:00:12.624
+Il te faut Node 24, pnpm 10, et Rust avec les outils de compilation Visual Studio. Clone le dépôt.
+
+00:00:13.718 --> 00:00:17.153
+Installe les versions exactes des dépendances, celles du fichier de verrouillage.
+
+00:00:19.685 --> 00:00:23.153
+Lance les tests. Les trente-six doivent passer.
+
+00:00:24.785 --> 00:00:27.291
+Puis démarre l'application en mode développement.
+
+00:00:29.085 --> 00:00:35.014
+Appuie sur Démonstration pour explorer d'abord des données synthétiques. Tes propres dossiers viennent ensuite, et ils ne sont jamais que lus.
+
