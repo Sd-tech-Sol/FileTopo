@@ -1009,3 +1009,38 @@ push.
 
 `ACTION-0016` : revue humaine de la PR, puis attente d'un nouveau GO explicite
 avant tout merge.
+
+---
+
+## 2026-12-25 — TASK-0011 : présentation (README, site, vidéos)
+
+**Agent :** Anthropic Claude, exécuteur
+**Cadre :** demande du propriétaire du 2026-12-25 (présentation commune de ses
+projets); merge et activation de GitHub Pages réservés à son GO
+**Résultat :** `IMPLEMENTED`, non `VERIFIED`
+
+- Constat de lecture : la PR #4 de `TASK-0010` a été fusionnée dans `main`
+  (`b575ad6`); les fichiers d'état du 2026-09-17 ne le disaient pas.
+- `README.md` et `README.fr.md` : nouvel en-tête (accroche, badges, aperçu
+  animé, six tuiles), section « Under the hood » / « Sous le capot » avec un
+  diagramme Mermaid; l'encadré de statut nomme maintenant la prerelease source
+  qui existe déjà. Les sections existantes sont conservées.
+- `docs/images/` : `brand-mark.svg` (copie fidèle de la marque déjà présente
+  dans l'en-tête de l'interface, pas un nouveau logo), `map-preview.webp`,
+  `social_preview.png`.
+- Branche `gh-pages` : page bilingue, bande-annonce de 51 s et trois guides
+  (lancer depuis la source, lire la carte, chercher avec l'index), voix
+  anglaise, sous-titres FR/EN. Tournage sur l'aperçu Web local et sa
+  démonstration synthétique de 128 éléments seulement.
+- Preuves : `pnpm check` réussi, `pnpm test` 36/36, diagrammes Mermaid rendus,
+  site vu en EN, FR et téléphone sans erreur, 0 trace dans les fichiers
+  ajoutés, métadonnées vidéo limitées au titre et à l'encodeur.
+- Non testé : la compilation Tauri et les tests Rust (aucun code Rust touché;
+  pas de Windows dans l'environnement de l'agent).
+- Observation pour le propriétaire : l'icône `src-tauri/icons/icon.png` est
+  encore l'icône par défaut de Tauri; la PR #1, ancienne, est toujours ouverte.
+
+### Suite
+
+`ACTION-0017` : revue humaine de la PR #5 et du site, puis GO pour le merge et
+l'activation de GitHub Pages.

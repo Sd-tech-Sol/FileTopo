@@ -1,8 +1,8 @@
 # CURRENT_STATE.md — État courant
 
-**Dernière mise à jour :** 2026-09-17 — `TASK-0010` livrée en
-`IMPLEMENTED`; le GO final autorise le commit unique, le push de
-`audit/public-release` et l'ouverture d'une PR sans merge.
+**Dernière mise à jour :** 2026-12-25 — `TASK-0011` livrée en
+`IMPLEMENTED` : en-tête de README, site et vidéos de présentation sur la branche
+`presentation/site-videos-readme` (PR #5 en brouillon) et la branche `gh-pages`.
 
 ## Résumé
 
@@ -89,11 +89,12 @@ Preuves : `docs/ai/VALIDATION.md`, sections H et H bis.
 
 ## Tâche active
 
-Aucune tâche n'est `IN_PROGRESS`. `TASK-0010` est `IMPLEMENTED`, non
-`VERIFIED`, et sa livraison sur la branche approuvée est autorisée.
-`TASK-0008` et `TASK-0009`
-restent `VERIFIED`. La phase 7 reste optionnelle et `DEFERRED` jusqu'à un besoin
-concret.
+Aucune tâche n'est `IN_PROGRESS`. `TASK-0011` (présentation : README, site,
+vidéos) est `IMPLEMENTED`, non `VERIFIED` : PR #5 en brouillon, branche
+`gh-pages` poussée, GitHub Pages pas encore activé. `TASK-0010` est
+`IMPLEMENTED`, non `VERIFIED`; constat du 2026-12-25 : sa PR #4 a été fusionnée
+dans `main` (commit `b575ad6`). `TASK-0008` et `TASK-0009` restent `VERIFIED`.
+La phase 7 reste optionnelle et `DEFERRED` jusqu'à un besoin concret.
 
 ## Décidé
 
@@ -134,9 +135,8 @@ concret.
 
 ## Prochaine action
 
-`ACTION-0016` : examiner la PR de `audit/public-release` vers `main` et attendre
-un nouveau GO humain avant tout merge. Aucune réécriture historique n'est
-prévue.
+`ACTION-0017` : revue humaine de la PR #5 et du site sur `gh-pages`, puis GO du
+propriétaire pour le merge et pour l'activation de GitHub Pages par son script.
 
 ## Preuves vérifiées de `TASK-0009`
 

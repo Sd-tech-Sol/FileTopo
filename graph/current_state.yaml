@@ -1,7 +1,7 @@
 schema: current_state
 schema_version: 1
-updated_at: "2026-09-17"
-updated_by: openai_codex
+updated_at: "2026-12-25"
+updated_by: anthropic_claude
 
 standing_authorization:
   granted_on: "2026-08-25"
@@ -57,7 +57,7 @@ phase_6_special_go:
 
 in_progress_task: null
 in_progress_count: 0
-last_delivered_task: TASK-0010
+last_delivered_task: TASK-0011
 last_delivered_status: IMPLEMENTED
 
 tasks:
@@ -169,16 +169,36 @@ tasks:
     pull_request_authorized: true
     merge_authorized: false
     history_rewritten: false
+    merged_into_main: true
+    merge_commit: b575ad6
+    merge_observed_on: "2026-12-25"
     file: docs/tasks/TASK-0010-current-public-identity.md
+  - id: TASK-0011
+    status: IMPLEMENTED
+    verified: false
+    approved_via: "demande_proprietaire_presentation_2026-12-25"
+    opened_on: "2026-12-25"
+    started_on: "2026-12-25"
+    delivered_on: "2026-12-25"
+    title: "Page de presentation, site et videos de demonstration"
+    executor: anthropic_claude
+    branch: presentation/site-videos-readme
+    pull_request: 5
+    pull_request_draft: true
+    site_branch: gh-pages
+    pages_enabled: false
+    merge_authorized: false
+    application_code_changed: false
+    file: docs/tasks/TASK-0011-presentation-site-videos.md
 
 next_action:
-  id: ACTION-0016
-  target_task_id: TASK-0010
+  id: ACTION-0017
+  target_task_id: TASK-0011
   status: PROPOSED
-  title: "Revue humaine de la PR d'identite publique"
+  title: "Revue humaine de la PR de presentation et du site"
   target_phase: 6
-  actor: owner_then_orchestrator
-  awaiting: "nouveau GO avant merge"
+  actor: owner
+  awaiting: "GO pour le merge de la PR #5 et l'activation de GitHub Pages"
   requires_human_go: true
   human_go_already_granted: false
   executes_research: false

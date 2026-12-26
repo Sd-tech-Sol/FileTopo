@@ -1,16 +1,63 @@
+<div align="center">
+
+<img src="docs/images/brand-mark.svg" alt="Marque de FileTopo" width="88">
+
 # FileTopo
 
-*Read this in [English](README.md).*
+### Ton arborescence devient un territoire.
+
+FileTopo dessine un dossier comme un paysage : les dossiers deviennent des repères, les fichiers des points,
+et une liste accessible reste synchronisée avec la carte. Il ne lit que les noms, les tailles et les dates,
+et ne change jamais rien dans les dossiers qu'il cartographie.
+
+[![Site web](https://img.shields.io/badge/Site_web-videos_%26_guides-b8db82?style=for-the-badge&logo=googlechrome&logoColor=black)](https://sd-tech-sol.github.io/FileTopo/)
+[![Bande-annonce](https://img.shields.io/badge/Bande--annonce-0:51-78c9ac?style=for-the-badge&logo=youtube&logoColor=black)](https://sd-tech-sol.github.io/FileTopo/#videos)
+[![Source](https://img.shields.io/badge/Source-0.1.0--alpha.1-d8bd7d?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Sd-tech-Sol/FileTopo/releases/tag/v0.1.0-alpha.1)
+
+[![CI](https://github.com/Sd-tech-Sol/FileTopo/actions/workflows/ci.yml/badge.svg)](https://github.com/Sd-tech-Sol/FileTopo/actions/workflows/ci.yml)
+![Windows 10 · 11](https://img.shields.io/badge/Windows-10_·_11-0078d4)
+![Tauri 2 · Rust · React](https://img.shields.io/badge/Tauri_2_·_Rust_·_React-555)
+[![License: MIT](https://img.shields.io/badge/license-MIT-b8db82.svg)](LICENSE)
+![English · Français](https://img.shields.io/badge/EN_·_FR-555)
+
+<img src="docs/images/map-preview.webp" alt="La carte de FileTopo sur sa démonstration synthétique : on clique un repère de dossier, et le panneau à côté de l'index accessible montre son type, sa taille et son nombre d'éléments" width="100%">
+
+[Site web](https://sd-tech-sol.github.io/FileTopo/) ·
+[Vidéos](https://sd-tech-sol.github.io/FileTopo/#videos) ·
+[Installer](#installation-et-vérification) ·
+[Sous le capot](#sous-le-capot) ·
+[English](README.md) · **Français**
+
+</div>
+
+<table>
+<tr>
+<td width="33%" valign="top"><b>🗺️ Une carte, pas une liste</b><br>Une vue topographique WebGL (PixiJS), un relief SVG de secours et un nombre de repères réglable.</td>
+<td width="33%" valign="top"><b>♿ Un double accessible</b><br>Chaque point est un bouton au clavier, et une vraie liste reste synchronisée avec la sélection de la carte.</td>
+<td width="33%" valign="top"><b>🔒 Lecture seule, par conception</b><br>Il ne crée, ne renomme, ne déplace et ne supprime jamais rien dans un dossier analysé.</td>
+</tr>
+<tr>
+<td valign="top"><b>🏷️ Les métadonnées seulement</b><br>Noms, chemins relatifs, tailles, dates et attributs. Le contenu des documents n'est jamais ouvert.</td>
+<td valign="top"><b>☁️ Conscient du nuage</b><br>Les fichiers « en ligne seulement » sont détectés par leurs attributs et laissés dans le nuage : aucun téléchargement n'est déclenché.</td>
+<td valign="top"><b>🔎 Recherche et filtres</b><br>Recherche texte, dossiers ou fichiers, en ligne seulement, pas encore vus, par pages de 120 résultats.</td>
+</tr>
+</table>
+
+**Nouveau ici?** Regarde la [bande-annonce de 51 secondes et trois courts guides](https://sd-tech-sol.github.io/FileTopo/#videos)
+(voix anglaise, sous-titres français et anglais), filmés sur la démonstration synthétique de l'appli.
+
+---
 
 **FileTopo transforme une arborescence de fichiers en carte topographique
 locale.** Le projet cible Windows, fonctionne hors ligne et ne traite que les
 métadonnées nécessaires : le scanner n'ouvre jamais le contenu des documents et
 ne modifie jamais les dossiers analysés.
 
-> ## Statut : alpha — jamais publié
+> ## Statut : alpha — préversion source seulement
 >
-> FileTopo est en version **0.1.0-alpha.1**. Aucune release n'existe, aucun
-> binaire n'est distribué, aucun installateur n'est signé.
+> FileTopo est en version **0.1.0-alpha.1**, publiée sur GitHub comme
+> [préversion en code source seulement](https://github.com/Sd-tech-Sol/FileTopo/releases/tag/v0.1.0-alpha.1) :
+> aucun binaire n'est distribué, aucun installateur n'est signé.
 >
 > Le code fonctionne et est vérifié localement sur Windows, mais il n'a été
 > utilisé par **personne d'autre que son auteur**, sur des données
@@ -81,6 +128,27 @@ mémorisé d'une session à l'autre.
 | Accessibilité | Liste DOM accessible fournie et inspectée visuellement, mais **non auditée** par un outil ou une personne spécialisée. |
 
 Les limites sont maintenues à jour dans [CHANGELOG.md](CHANGELOG.md).
+
+## Sous le capot
+
+```mermaid
+flowchart LR
+    F["Ton dossier<br/>(lecture seule)"] --> S["Scanner Rust<br/>métadonnées seulement, aucun lien suivi"]
+    S --> I["Index SQLite<br/>dans le dossier de données de l'appli"]
+    I --> D["DTO par commandes Tauri<br/>des identifiants, jamais un chemin absolu"]
+    D --> M["Interface React<br/>carte PixiJS + relief SVG"]
+    D --> L["Index accessible<br/>recherche, filtres, pages de 120"]
+    M <--> L
+```
+
+| Couche | Ce qu'elle fait | Technologies |
+|---|---|---|
+| Scanner | Parcourt la racine choisie, note les noms, chemins relatifs, tailles, dates et attributs; ignore les points d'analyse | Rust |
+| Index | Reconstruit en entier dans une transaction; une analyse annulée ne remplace jamais un index valide | SQLite (rusqlite, intégré) |
+| Pont | Commandes typées avec des identifiants de collection et de nœud; capacité limitée à `core:default` | Tauri 2 |
+| Carte | Relief WebGL avec un relief SVG de secours et un nombre de repères réglable (jusqu'à 2 000) | React 19, PixiJS 8 |
+| Vue index | Une vraie liste DOM, accessible au clavier, synchronisée avec la carte | React, TypeScript |
+| Contrôles | 36 tests d'interface, 13 tests Rust, types, rustfmt, Clippy strict, en intégration continue Windows | Vitest, cargo |
 
 ## Sécurité et confidentialité
 

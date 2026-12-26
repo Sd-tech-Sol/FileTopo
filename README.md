@@ -1,15 +1,62 @@
+<div align="center">
+
+<img src="docs/images/brand-mark.svg" alt="FileTopo mark" width="88">
+
 # FileTopo
 
-*Read this in [French / en français](README.fr.md).*
+### Your file tree becomes a territory.
+
+FileTopo maps a folder as a landscape: folders become landmarks, files become points,
+and an accessible list stays in sync with the map. It reads only names, sizes and dates,
+and it never changes anything in the folders it maps.
+
+[![Website](https://img.shields.io/badge/Website-videos_%26_guides-b8db82?style=for-the-badge&logo=googlechrome&logoColor=black)](https://sd-tech-sol.github.io/FileTopo/)
+[![Trailer](https://img.shields.io/badge/Trailer-0:51-78c9ac?style=for-the-badge&logo=youtube&logoColor=black)](https://sd-tech-sol.github.io/FileTopo/#videos)
+[![Source](https://img.shields.io/badge/Source-0.1.0--alpha.1-d8bd7d?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Sd-tech-Sol/FileTopo/releases/tag/v0.1.0-alpha.1)
+
+[![CI](https://github.com/Sd-tech-Sol/FileTopo/actions/workflows/ci.yml/badge.svg)](https://github.com/Sd-tech-Sol/FileTopo/actions/workflows/ci.yml)
+![Windows 10 · 11](https://img.shields.io/badge/Windows-10_·_11-0078d4)
+![Tauri 2 · Rust · React](https://img.shields.io/badge/Tauri_2_·_Rust_·_React-555)
+[![License: MIT](https://img.shields.io/badge/license-MIT-b8db82.svg)](LICENSE)
+![English · Français](https://img.shields.io/badge/EN_·_FR-555)
+
+<img src="docs/images/map-preview.webp" alt="The FileTopo map on its synthetic demo: a folder landmark is clicked, and the panel beside the accessible index shows its type, size and number of items" width="100%">
+
+[Website](https://sd-tech-sol.github.io/FileTopo/) ·
+[Videos](https://sd-tech-sol.github.io/FileTopo/#videos) ·
+[Install](#install-and-verify) ·
+[Under the hood](#under-the-hood) ·
+**English** · [Français](README.fr.md)
+
+</div>
+
+<table>
+<tr>
+<td width="33%" valign="top"><b>🗺️ A map, not a list</b><br>A WebGL topographic view (PixiJS) with an SVG relief fallback and an adjustable number of landmarks.</td>
+<td width="33%" valign="top"><b>♿ An accessible twin</b><br>Every point is a keyboard button, and a real list stays in sync with the map selection.</td>
+<td width="33%" valign="top"><b>🔒 Read-only by design</b><br>It never creates, renames, moves or deletes anything in an analysed folder.</td>
+</tr>
+<tr>
+<td valign="top"><b>🏷️ Metadata only</b><br>Names, relative paths, sizes, dates and attributes. Document contents are never opened.</td>
+<td valign="top"><b>☁️ Cloud-aware</b><br>Online-only files are detected from their attributes and left in the cloud: no download is triggered.</td>
+<td valign="top"><b>🔎 Search and filters</b><br>Text search, folders or files, online-only, not yet seen, in pages of 120 results.</td>
+</tr>
+</table>
+
+**New here?** Watch the [51-second trailer and three short guides](https://sd-tech-sol.github.io/FileTopo/#videos)
+(English voice, English and French subtitles), filmed on the app's own synthetic demo.
+
+---
 
 **FileTopo turns a folder tree into a local topographic map.** It targets
 Windows, runs fully offline, and reads only the metadata it needs: the scanner
 never opens document contents, and it never modifies the folders it analyses.
 
-> ## Status: alpha — never released
+> ## Status: alpha — source-only pre-release
 >
-> FileTopo is at version **0.1.0-alpha.1**. There is no release, no distributed
-> binary and no signed installer.
+> FileTopo is at version **0.1.0-alpha.1**, published on GitHub as a
+> [source-only pre-release](https://github.com/Sd-tech-Sol/FileTopo/releases/tag/v0.1.0-alpha.1): there is no
+> distributed binary and no signed installer.
 >
 > The code works and is verified locally on Windows, but it has been used by
 > **nobody except its author**, on **synthetic data only**. Expect defects,
@@ -77,6 +124,27 @@ your explicit choice is remembered across restarts.
 | Accessibility | An accessible DOM list is provided and was inspected visually, but it has **not been audited** by a tool or a specialist. |
 
 Limits are kept current in [CHANGELOG.md](CHANGELOG.md).
+
+## Under the hood
+
+```mermaid
+flowchart LR
+    F["Your folder<br/>(read-only)"] --> S["Rust scanner<br/>metadata only, no links followed"]
+    S --> I["SQLite index<br/>in the app's own data folder"]
+    I --> D["DTOs over Tauri commands<br/>ids only, never an absolute path"]
+    D --> M["React interface<br/>PixiJS map + SVG fallback"]
+    D --> L["Accessible index<br/>search, filters, pages of 120"]
+    M <--> L
+```
+
+| Layer | What it does | Built with |
+|---|---|---|
+| Scanner | Walks the chosen root, records names, relative paths, sizes, dates and attributes; skips reparse points | Rust |
+| Index | Rebuilt as a whole in one transaction; a cancelled scan never replaces a valid index | SQLite (rusqlite, bundled) |
+| Bridge | Typed commands with collection and node ids; capability limited to `core:default` | Tauri 2 |
+| Map | WebGL relief with an SVG fallback and an adjustable number of landmarks (up to 2 000) | React 19, PixiJS 8 |
+| Index view | A real DOM list, keyboard reachable, kept in sync with the map | React, TypeScript |
+| Checks | 36 interface tests, 13 Rust tests, type check, rustfmt, strict Clippy, in Windows CI | Vitest, cargo |
 
 ## Security and privacy
 
