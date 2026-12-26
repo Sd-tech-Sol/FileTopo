@@ -1,7 +1,8 @@
 # TASK-0011 — Page de présentation, site et vidéos de démonstration
 
-- **Statut :** `IN_PROGRESS`
+- **Statut :** `IMPLEMENTED`
 - **Ouverte le :** 2026-12-25
+- **Livrée le :** 2026-12-25
 - **Branche locale :** `presentation/site-videos-readme`
 - **Autorisation humaine :** demande du propriétaire du 2026-12-25 : donner à
   ses projets sérieux une présentation professionnelle commune (README FR/EN,
@@ -64,4 +65,13 @@ tutoriels sous-titrés FR/EN et une page de présentation bilingue.
 
 ## Rapport d'implémentation
 
-À compléter à la livraison.
+- Commit `3c42743` sur `presentation/site-videos-readme`, PR #5 en brouillon.
+- Branche `gh-pages` (commit `494a7ce`) : `index.html`, `style.css`,
+  `logo.svg`, `media/` (4 vidéos, affiches, vignettes, sous-titres FR/EN,
+  image de partage), `.nojekyll`.
+- Validations 1 à 4 exécutées : `pnpm check` réussi, `pnpm test` 36/36; images
+  clés de chaque vidéo lues à pleine taille; site sans erreur de console ni
+  débordement en EN, FR et à 390 px; 0 trace dans les fichiers ajoutés.
+- Non testé : compilation Tauri et tests Rust (aucun code Rust modifié).
+- GitHub Pages n'est pas activé : c'est un paramètre de dépôt réservé au
+  script du propriétaire.

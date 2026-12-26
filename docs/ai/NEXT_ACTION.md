@@ -1,37 +1,34 @@
 # NEXT_ACTION.md — Prochaine action
 
-**Dernière mise à jour :** 2026-09-17
+**Dernière mise à jour :** 2026-12-25
 
 Ce fichier contient **exactement une** action.
 
 ---
 
-## ACTION-0016 — Revue humaine de la PR d'identité publique
+## ACTION-0017 — Revue humaine de la présentation
 
-- **Tâche visée :** `TASK-0010`
+- **Tâche visée :** `TASK-0011`
 - **Statut :** `PROPOSED`
-- **Exécutant :** propriétaire puis orchestrateur après un nouveau GO
+- **Exécutant :** propriétaire
 - **Phase :** maintenance de la publication source
 
 ### Objet
 
-Examiner la PR de `audit/public-release` vers `main`, les preuves de test et
-l'impact documenté du nouvel identifiant Tauri. Décider ensuite si le merge est
-autorisé.
+Examiner la PR #5 (`presentation/site-videos-readme` vers `main`) et le site
+de la branche `gh-pages`, regarder la bande-annonce et les trois guides, puis
+décider du merge et de l'activation de GitHub Pages.
 
-### Point de départ vérifié le 2026-09-17
+### Point de départ vérifié le 2026-12-25
 
-`TASK-0010` est `IMPLEMENTED`, non `VERIFIED`. Les contrôles TypeScript, Vitest,
-Vite, Rust, audit public et build Tauri sans bundle sont réussis. Le GO final
-du 2026-09-17 couvre un commit, le push de `audit/public-release` et l'ouverture
-d'une PR, mais pas son merge.
+`TASK-0011` est `IMPLEMENTED`, non `VERIFIED`. `pnpm check` et `pnpm test`
+(36/36) sont réussis; aucun code d'application, test ou CI n'est modifié. Le
+site a été affiché en anglais, en français et en largeur téléphone, sans
+erreur de console ni débordement. La recherche de traces dans les fichiers
+ajoutés n'a rien trouvé.
 
 ### Interdit dans cette action
 
-Merge sans nouveau GO humain; réécriture historique; `git-filter-repo`;
-force-push; modification d'une ancienne branche, d'un tag ou d'une visibilité.
-
-### Suite attendue
-
-Présenter la PR et attendre la décision humaine. Sans nouveau GO, laisser la PR
-ouverte et ne pas modifier `main`.
+- aucun merge, aucun paramètre de dépôt modifié par un agent sans GO;
+- aucune réécriture historique, aucun force-push, aucun tag;
+- aucun nouveau logo : l'identité visuelle finale reste non décidée.
