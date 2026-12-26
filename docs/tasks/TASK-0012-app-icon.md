@@ -48,6 +48,7 @@ une icône propre à FileTopo.
 
 - Validations 1 et 2 faites : `pnpm check` réussi, `pnpm test` 36/36, icône
   lisible jusqu'à 32 px. À 16 px, on ne voit plus qu'une forme verte arrondie.
-- Validation 3 : faite par la CI de la PR (voir la PR).
+- Validation 3 : CI Windows de la PR #6 réussie; PR #6 fusionnée (`a2e7dc5`).
+- Suite : `docs/images/social_preview.png` reprend la nouvelle icône; la même image est l'aperçu social du dépôt.
 - Non testé localement : compilation Tauri et tests Rust (pas de Windows dans
   l'environnement de l'agent).
