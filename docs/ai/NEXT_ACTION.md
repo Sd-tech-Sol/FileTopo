@@ -1,34 +1,31 @@
 # NEXT_ACTION.md — Prochaine action
 
-**Dernière mise à jour :** 2026-12-25
+**Dernière mise à jour :** 2026-12-26
 
 Ce fichier contient **exactement une** action.
 
 ---
 
-## ACTION-0017 — Revue humaine de la présentation
+## ACTION-0018 — Vérification indépendante de la présentation et de l'icône
 
-- **Tâche visée :** `TASK-0011`
+- **Tâches visées :** `TASK-0011`, `TASK-0012`
 - **Statut :** `PROPOSED`
-- **Exécutant :** propriétaire
+- **Exécutant :** propriétaire ou orchestrateur (pas l'exécuteur des tâches)
 - **Phase :** maintenance de la publication source
 
 ### Objet
 
-Examiner la PR #5 (`presentation/site-videos-readme` vers `main`) et le site
-de la branche `gh-pages`, regarder la bande-annonce et les trois guides, puis
-décider du merge et de l'activation de GitHub Pages.
+Regarder le site (https://sd-tech-sol.github.io/FileTopo/), la bande-annonce,
+les trois guides et la nouvelle icône, puis poser `VERIFIED` sur preuves, ou
+noter ce qui doit changer.
 
-### Point de départ vérifié le 2026-12-25
+### Point de départ vérifié le 2026-12-26
 
-`TASK-0011` est `IMPLEMENTED`, non `VERIFIED`. `pnpm check` et `pnpm test`
-(36/36) sont réussis; aucun code d'application, test ou CI n'est modifié. Le
-site a été affiché en anglais, en français et en largeur téléphone, sans
-erreur de console ni débordement. La recherche de traces dans les fichiers
-ajoutés n'a rien trouvé.
+- La PR #5 est fusionnée dans `main` (`9714091`) et GitHub Pages est actif.
+- `TASK-0012` : `pnpm check` réussi, `pnpm test` 36/36. La compilation Tauri
+  avec la nouvelle icône est faite par la CI Windows de sa PR.
+- La PR #1 est fermée sans merge : elle était déjà couverte par `main`.
 
 ### Interdit dans cette action
 
-- aucun merge, aucun paramètre de dépôt modifié par un agent sans GO;
-- aucune réécriture historique, aucun force-push, aucun tag;
-- aucun nouveau logo : l'identité visuelle finale reste non décidée.
+- aucune réécriture historique, aucun force-push, aucun tag.

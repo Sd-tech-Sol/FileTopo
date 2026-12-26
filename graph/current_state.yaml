@@ -1,6 +1,6 @@
 schema: current_state
 schema_version: 1
-updated_at: "2026-12-25"
+updated_at: "2026-12-26"
 updated_by: anthropic_claude
 
 standing_authorization:
@@ -57,7 +57,7 @@ phase_6_special_go:
 
 in_progress_task: null
 in_progress_count: 0
-last_delivered_task: TASK-0011
+last_delivered_task: TASK-0012
 last_delivered_status: IMPLEMENTED
 
 tasks:
@@ -184,25 +184,40 @@ tasks:
     executor: anthropic_claude
     branch: presentation/site-videos-readme
     pull_request: 5
-    pull_request_draft: true
+    pull_request_draft: false
     site_branch: gh-pages
-    pages_enabled: false
-    merge_authorized: false
+    pages_enabled: true
+    merge_authorized: true
+    merged_into_main: true
+    merge_commit: 9714091
+    merge_observed_on: "2026-12-26"
     application_code_changed: false
     file: docs/tasks/TASK-0011-presentation-site-videos.md
+  - id: TASK-0012
+    status: IMPLEMENTED
+    verified: false
+    approved_via: "go_proprietaire_nouvelle_icone_2026-12-26"
+    opened_on: "2026-12-26"
+    started_on: "2026-12-26"
+    delivered_on: "2026-12-26"
+    title: "Icone de l'application"
+    executor: anthropic_claude
+    branch: task/0012-app-icon
+    merge_authorized: true
+    application_code_changed: false
+    file: docs/tasks/TASK-0012-app-icon.md
 
 next_action:
-  id: ACTION-0017
-  target_task_id: TASK-0011
+  id: ACTION-0018
+  target_task_id: TASK-0012
   status: PROPOSED
-  title: "Revue humaine de la PR de presentation et du site"
+  title: "Verification independante de TASK-0011 et TASK-0012"
   target_phase: 6
-  actor: owner
-  awaiting: "GO pour le merge de la PR #5 et l'activation de GitHub Pages"
-  requires_human_go: true
-  human_go_already_granted: false
+  actor: owner_or_orchestrator
+  awaiting: "Revue du site, des videos et de la nouvelle icone"
+  requires_human_go: false
   executes_research: false
-  network_access: "aucune autre ecriture distante sans nouveau GO"
+  network_access: "lecture seulement"
   commits_allowed: false
   file: docs/ai/NEXT_ACTION.md
 
